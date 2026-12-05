@@ -315,10 +315,46 @@ def sc_chess(d, x, y, w, h):
     text(d, (x + w - 8, y + h - 30), "5½–3½", font("DejaVuSans-Bold.ttf", 18), INK, anchor="ra")
 
 
+def sc_openai(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(24, 28, 44))
+    # AI chip
+    cx, cy = x + w * 0.28, y + h * 0.5
+    d.rectangle([cx - 34, cy - 26, cx + 34, cy + 26], fill=(40, 48, 74), outline=(90, 110, 150), width=2)
+    d.rectangle([cx - 18, cy - 12, cx + 18, cy + 12], fill=(90, 110, 150))
+    text(d, (cx, cy - 8), "AI", font("DejaVuSans-Bold.ttf", 14), (255, 255, 255), anchor="ma")
+    for px in (cx - 34, cx + 34):
+        for py in (cy - 18, cy, cy + 18):
+            d.line([px - 10, py, px + 10, py], fill=(90, 110, 150), width=2)
+    # falling revenue chart
+    pts = [(x + w * 0.55, y + 18), (x + w * 0.66, y + 34), (x + w * 0.77, y + 30),
+           (x + w * 0.88, y + 56), (x + w - 14, y + 78)]
+    d.line(pts, fill=(230, 60, 60), width=4)
+    d.polygon([(pts[-1][0], pts[-1][1]), (pts[-1][0] - 12, pts[-1][1] - 2), (pts[-1][0] - 4, pts[-1][1] + 10)], fill=(230, 60, 60))
+    text(d, (x + w * 0.55, y + h - 26), "~20%", font("DejaVuSans-Bold.ttf", 20), (255, 120, 110))
+
+
+def sc_woolworths(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(240, 238, 226))
+    # supermarket shelf
+    d.rectangle([x + 14, y + 30, x + w - 14, y + 44], fill=(150, 110, 70))
+    d.rectangle([x + 14, y + 66, x + w - 14, y + 80], fill=(150, 110, 70))
+    for sx in range(x + 22, x + w - 40, 34):
+        d.rectangle([sx, y + 10, sx + 22, y + 30], fill=(30, 122, 60))
+        d.rectangle([sx, y + 46, sx + 22, y + 66], fill=(200, 60, 40))
+    # SALE tag
+    tx, ty = x + w - 76, y + 8
+    d.polygon([(tx, ty), (tx + 62, ty), (tx + 62, ty + 26), (tx, ty + 26)], fill=(200, 40, 40))
+    text(d, (tx + 31, ty + 5), "SALE", font("DejaVuSans-Bold.ttf", 13), (255, 255, 255), anchor="ma")
+    # crossed-out price
+    text(d, (x + 18, y + h - 28), "$9.99", font("DejaVuSans-Bold.ttf", 16), MUTED)
+    d.line([x + 16, y + h - 18, x + 66, y + h - 18], fill=(179, 32, 44), width=3)
+    text(d, (x + 74, y + h - 28), "$7.99", font("DejaVuSans-Bold.ttf", 16), RED)
+
+
 SCENES = {"kyiv": sc_kyiv, "hormuz": sc_hormuz, "india": sc_india, "train": sc_train,
           "court": sc_court, "italy": sc_italy, "kospi": sc_kospi, "jobs": sc_jobs,
           "sydney": sc_sydney, "papua": sc_papua, "sarov": sc_sarov, "sudan": sc_sudan,
-          "chess": sc_chess}
+          "chess": sc_chess, "openai": sc_openai, "woolworths": sc_woolworths}
 
 # ------------------------------------------------------------------ data ----
 
@@ -326,8 +362,8 @@ NUMBERS = [
     ("13", "civilians mourned in Kyiv"),
     ("6.00%", "India repo rate, +0.50 pt"),
     ("−6,000", "US payrolls in November"),
-    ("62", "dead in Papua unrest"),
-    ("5", "killed in Sarov blast"),
+    ("~20%", "OpenAI revenue gap"),
+    ("3,834", "flu patients in England"),
     ("5½–3½", "Sindarov's chess lead"),
 ]
 
@@ -368,12 +404,12 @@ CARDS = [
     ("sydney", "AUSTRALIA · WEATHER", "Sydney's first big heatwave",
      "39°C in the city, 40°C+ in the west; total fire bans in Sydney.",
      "BOM · REUTERS", "CONFIRMED", None),
-    ("papua", "INDONESIA · UNREST", "Papua unrest has killed 62",
-     "39 dead in Wamena; 69 hurt, 11,111 displaced since 1 Dec.",
-     "POLICE · TEMPO", "OFFICIAL", None),
-    ("sarov", "RUSSIA · BLAST", "Blast at nuclear arms centre kills 5",
-     "Explosion and fire at Russia's nuclear weapons centre in Sarov.",
-     "AP", "CONFIRMED", None),
+    ("openai", "UNITED STATES · TECH", "OpenAI trails its own revenue targets",
+     "WSJ: $50bn annualised revenue, ~20% below internal Q4 goal; AI stocks slide.",
+     "WSJ · REUTERS", "CONFIRMED", "~20%"),
+    ("woolworths", "AUSTRALIA · COURTS", "Woolworths 'Prices Dropped' misled",
+     "Federal Court: grocer hiked prices briefly before 'Prices Dropped' promos.",
+     "STRAITS TIMES", "CONFIRMED", "MISLED"),
     ("sudan", "SUDAN · AFRICA / UN", "Drone strikes kill 9 across Sudan",
      "Strikes hit homes and a humanitarian guesthouse in Nyala.",
      "DARFUR24", "CONFIRMED", None),
@@ -388,8 +424,8 @@ ALSO = [
     ("GAMBIA", "Vote eve: Barrow seeks a 3rd term", "MADAR"),
     ("URUGUAY", "Mercosur summit opens in Montevideo", "MERCOPRESS"),
     ("SAUDI ARABIA", "Coalition downs Houthi missile near Riyadh", "ANEWZ"),
-    ("AUSTRALIA", "Woolworths 'Prices Dropped' misled", "STRAITS TIMES"),
-    ("UK", "England flu hits record 3,834 a day", "NHS"),
+    ("INDONESIA", "Papua unrest has killed 62", "TEMPO"),
+    ("RUSSIA", "Blast at nuclear arms centre kills 5", "AP"),
     ("CANADA", "24,000 jobs added; jobless rate 6.4%", "STATCAN"),
     ("US", "Bolton faces sentencing in Maryland", "AP"),
     ("NIGERIA", "Boko Haram attack kills 9 travellers", "NEWS.AZ"),
@@ -438,8 +474,8 @@ MAP_LAND = [
 
 # (lon, lat) of the 13 pictured stories, in card order
 PINS = [(30.5, 50.4), (56.5, 26.5), (77.2, 28.6), (125.7, 39.0), (121.0, 14.6),
-        (12.5, 41.9), (127.0, 37.5), (-77.0, 38.9), (151.2, -33.9), (138.9, -4.1),
-        (43.3, 54.9), (24.9, 12.0), (6.1, 46.2)]
+        (12.5, 41.9), (127.0, 37.5), (-77.0, 38.9), (151.2, -33.9), (-122.4, 37.8),
+        (151.2, -33.9), (24.9, 12.0), (6.1, 46.2)]
 
 
 def draw_card(img, d, x, y, w, h, card, num, large):
